@@ -1,0 +1,3 @@
+Safe update changelog:
+- original_project/package.json: updated
+- original_project/vercel.json: vercel.json removed builds

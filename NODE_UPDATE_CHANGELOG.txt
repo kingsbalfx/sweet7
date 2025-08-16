@@ -1,0 +1,18 @@
+    Node version update — automatic patch
+    ====================================
+    Date: 2025-08-15
+
+    Changes applied to all package.json files found in the project:
+    - Pinned `engines.node` to "20.x" to ensure Vercel runs Node 20 (avoids loose ranges).
+    - Ensured `scripts.build` exists and is set to `next build` if missing.
+    - Ensured `scripts.start` exists and is set to `next start` if missing.
+
+    Files modified (2):
+    - original_project/package.json
+- _review_patches/package.json.suggested
+
+    If you prefer a different Node version (e.g., 18.x or 22.x), tell me and I can repin it.
+    After this change, run locally with Node 20:
+      - nvm install 20 && nvm use 20
+      - npm install
+      - npm run build

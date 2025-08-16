@@ -1,0 +1,28 @@
+Quick local build & test (Windows & Linux/macOS)
+-----------------------------------------------
+1. Install node 18.x (recommended) — use nvm or Node installer.
+   - nvm: `nvm install 18 && nvm use 18`
+2. From project root:
+   - `npm install`
+   - `npm run build`
+   - `npm run start` (or `npm run dev` for development)
+3. If build errors occur, read the stack trace. Common fixes:
+   - Fix syntax errors in pages/*.js or components (check lines reported).
+   - Ensure all pages export default a React component.
+   - For Next 14, check App Router vs Pages Router usage.
+
+Quick Vercel deployment steps
+----------------------------
+1. Remove deprecated 'builds' from vercel.json (if present) or let Vercel use Project Settings.
+2. Ensure package.json has "build": "next build" and "start": "next start".
+3. Pin Node engine to '18.x' in package.json.engines to avoid auto major upgrades.
+4. In Vercel dashboard, connect the GitHub repo, set Root directory if project is in a subfolder.
+5. Set Environment Variables (if any) in Vercel Project Settings (e.g., NEXT_PUBLIC_* and SECRET keys).
+6. Deploy and monitor build logs. Fix issues iteratively.
+
+Common Vercel-specific warnings & fixes
+--------------------------------------
+- "builds" existing in vercel.json: remove it.
+- engines with '>=': pin to '18.x' or exact version.
+- EADDRINUSE on local dev: port already in use; kill process using that port or change port.
+- Next build errors referring to pages/*.js: open those files and fix syntax.
